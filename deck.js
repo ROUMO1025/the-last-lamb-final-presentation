@@ -2,10 +2,17 @@ const stage = document.querySelector("#stage");
 const viewport = document.querySelector("#viewport");
 const slides = [...stage.querySelectorAll(".slide")];
 const notes = new Map((window.LAMB_NOTES ?? []).map(note => [note.id, note]));
+const builds = slides.map(slide => {
+  const items = [...slide.querySelectorAll("[data-step]")].map(element => ({
+    element, step: Number(element.dataset.step),
+  }));
+  return { items, last: Math.max(0, ...items.map(item => item.step)) };
+});
 
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
 const counter = document.querySelector("#counter");
+const stepCounter = document.querySelector("#step-counter");
 const fullscreen = document.querySelector("#fullscreen");
 const indexRoot = document.querySelector("#slide-index");
 const indexPanel = document.querySelector("#index-panel");
@@ -25,7 +32,8 @@ const readingOrder = slides.map(slide => {
 });
 readingOrder[0] = "Trailer";
 
-let activeIndex = 0;
+let activeIndex = -1;
+let activeStep = 0;
 let noteLanguage = "en";
 
 function fitStage() {
@@ -61,8 +69,32 @@ function updateNotes() {
   noteNext.disabled = activeIndex === slides.length - 1;
 }
 
-function renderSlide(index) {
+function showStep(step, animate = false) {
+  const build = builds[activeIndex];
+  activeStep = step;
+  if (build.last) slides[activeIndex].dataset.buildStep = String(step);
+  for (const item of build.items) {
+    const revealed = item.step <= step;
+    item.element.toggleAttribute("data-revealed", revealed);
+    item.element.toggleAttribute("inert", !revealed);
+    item.element.toggleAttribute("data-build-enter", animate && item.step === step);
+  }
+
+  stepCounter.hidden = build.last === 0;
+  stepCounter.textContent = build.last ? `Step ${step + 1}/${build.last + 1}` : "";
+  const nextLabel = step < build.last ? "Next step" : "Next slide";
+  const previousLabel = step > 0 ? "Previous step" : "Previous slide";
+  next.setAttribute("aria-label", nextLabel);
+  previous.setAttribute("aria-label", previousLabel);
+  next.title = `${nextLabel} (→)`;
+  previous.title = `${previousLabel} (←)`;
+  previous.disabled = activeIndex === 0 && step === 0;
+  next.disabled = activeIndex === slides.length - 1 && step === build.last;
+}
+
+function renderSlide(index, step = builds[index].last) {
   activeIndex = index;
+  showStep(step);
   slides.forEach((slide, position) => { slide.hidden = position !== activeIndex; });
   [...indexRoot.querySelectorAll("button")].forEach((button, position) => {
     button.setAttribute("aria-current", String(position === activeIndex));
@@ -70,8 +102,6 @@ function renderSlide(index) {
   counter.textContent = activeIndex === 0
     ? "Trailer"
     : `${String(activeIndex).padStart(2, "0")} / ${slides.length - 1}`;
-  previous.disabled = activeIndex === 0;
-  next.disabled = activeIndex === slides.length - 1;
   document.title = `${readingOrder[activeIndex]} · The Last Lamb`;
   updateNotes();
 }
@@ -80,13 +110,12 @@ function followHash() {
   const key = location.hash.slice(1);
   const index = slides.findIndex(slide => slide.id === key);
   const resolved = index < 0 ? 0 : index;
-  if (resolved !== activeIndex) {
-    [imagePanel, trailerPanel].filter(panel => panel.open).forEach(panel => panel.close());
-  }
+  if (resolved === activeIndex) return;
+  [imagePanel, trailerPanel].filter(panel => panel.open).forEach(panel => panel.close());
   renderSlide(resolved);
 }
 
-function go(index) {
+function go(index, step) {
   if (index < 0 || index >= slides.length || index === activeIndex) return;
   const hash = `#${slides[index].id}`;
   try {
@@ -94,7 +123,17 @@ function go(index) {
   } catch {
     location.hash = hash;
   }
-  renderSlide(index);
+  renderSlide(index, step);
+}
+
+function advance() {
+  if (activeStep < builds[activeIndex].last) showStep(activeStep + 1, true);
+  else go(activeIndex + 1, 0);
+}
+
+function retreat() {
+  if (activeStep > 0) showStep(activeStep - 1);
+  else go(activeIndex - 1);
 }
 
 function showPanel(panel) {
@@ -182,8 +221,8 @@ stage.querySelectorAll("[data-image]").forEach(button => {
   button.addEventListener("click", () => showImage(button.dataset.image, button.dataset.caption, button.dataset.caption));
 });
 
-previous.addEventListener("click", () => go(activeIndex - 1));
-next.addEventListener("click", () => go(activeIndex + 1));
+previous.addEventListener("click", retreat);
+next.addEventListener("click", advance);
 notePrevious.addEventListener("click", () => go(activeIndex - 1));
 noteNext.addEventListener("click", () => go(activeIndex + 1));
 noteLanguages.forEach(button => {
@@ -212,9 +251,9 @@ document.addEventListener("keydown", event => {
   const key = event.key.toLowerCase();
   const interactive = target instanceof HTMLElement && target.closest("button, a");
   if ((key === " " && !interactive) || key === "arrowright" || key === "pagedown") {
-    go(activeIndex + 1);
+    if (!event.repeat) advance();
   } else if (key === "arrowleft" || key === "pageup") {
-    go(activeIndex - 1);
+    if (!event.repeat) retreat();
   } else if (key === "home") {
     go(0);
   } else if (key === "end") {
