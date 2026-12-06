@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121012">
+  <meta name="description" content="The Last Lamb final presentation. A Hong Kong school, three chapters, and the design decisions behind the game.">
+  <title>The Last Lamb · Final Presentation</title>
+  <link rel="stylesheet" href="deck.css?v=11">
+  <script src="notes-data.js?v=11" defer></script>
+  <script src="deck.js?v=11" defer></script>
+</head>
+<body>
+  <svg class="part-wordmark-filter" width="0" height="0" aria-hidden="true">
+    <filter id="part-wordmark-alpha" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="0" intercept="1"/>
+        <feFuncG type="linear" slope="0" intercept="1"/>
+        <feFuncB type="linear" slope="0" intercept="1"/>
+        <feFuncA type="linear" slope="1.20" intercept="-.20"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  <main class="viewport" id="viewport" aria-label="The Last Lamb presentation">
+    <div class="stage" id="stage">
+
+      <section class="slide dark trailer" id="trailer" aria-labelledby="trailer-title">
+        <img class="bleed trailer-photo" src="assets/cover.webp" alt="">
+        <div class="trailer-shade"></div>
+        <div class="trailer-copy">
+          <h1 id="trailer-title"><img src="assets/wordmark.webp" alt="The Last Lamb"></h1>
+          <a class="crimson" id="play-trailer" href="https://www.youtube.com/watch?v=luW2OUjuAtM&amp;autoplay=1" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Play trailer</a>
+        </div>
+        <p class="trailer-credit"><strong>Final Presentation</strong><span>GAME Studio — Year 1 Sem A</span></p>
+      </section>
+
+      <section class="slide dark team" id="team" aria-labelledby="team-title" hidden>
+        <img class="team-still" src="assets/chapel.webp" alt="Current build, the cage in the chapel">
+        <div class="team-photo-shade"></div>
+        <div class="team-sheet">
+          <p class="eyebrow">The Last Lamb</p>
+          <h1 id="team-title">The team</h1>
+          <ul class="credits">
+            <li><img src="assets/avatar-lin.webp" alt=""><div><strong>Lin Yuxuan</strong><span>Level design</span></div></li>
+            <li><img src="assets/avatar-bao.webp" alt=""><div><strong>Bao Yimeng</strong><span>Level design</span></div></li>
+            <li><img src="assets/avatar-jiang.webp" alt=""><div><strong>Jiang Jingjun</strong><span>Development and art</span></div></li>
+            <li><img src="assets/avatar-tang.webp" alt=""><div><strong>Tang Xiyue</strong><span>Art</span></div></li>
+            <li><img src="assets/avatar-wu.webp" alt=""><div><strong>Wu Su Miao</strong><span>Art</span></div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide dark contents" id="contents" aria-labelledby="contents-title" hidden>
+        <img class="bleed contents-photo" src="assets/chapel.webp" alt="">
+        <div class="contents-shade"></div>
+        <header class="contents-head">
+          <p class="eyebrow">The Last Lamb · Final presentation</p>
+          <h1 id="contents-title">Contents</h1>
+        </header>
+        <nav class="contents-list" aria-label="Presentation contents">
+          <ol>
+            <li><a href="#part-game"><span class="part-number">01</span><span><strong>Game overview</strong><small>Premise and player loop</small></span><span class="contents-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="#part-prototypes"><span class="part-number">02</span><span><strong>References &amp; prototypes</strong><small>Early art direction and a new viewpoint</small></span><span class="contents-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="#part-levels"><span class="part-number">03</span><span><strong>Level design</strong><small>Three chapters and the basement pace</small></span><span class="contents-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="#part-systems"><span class="part-number">04</span><span><strong>Player systems</strong><small>Job’s guidance and the clue reader</small></span><span class="contents-arrow" aria-hidden="true">→</span></a></li>
+            <li><a href="#part-lighting"><span class="part-number">05</span><span><strong>Lighting &amp; reflection</strong><small>Visibility, sound and lessons learned</small></span><span class="contents-arrow" aria-hidden="true">→</span></a></li>
+          </ol>
+        </nav>
+      </section>
+
+      <section class="slide dark part-slide part-game" id="part-game" aria-labelledby="part-game-title" hidden>
+        <img class="bleed part-photo" src="assets/prologue.webp" alt="">
+        <div class="part-shade"></div>
+        <header class="part-intro">
+          <p class="eyebrow">Part 01</p>
+          <h1 id="part-game-title"><span>Game overview</span></h1>
+          <p>Premise and player loop</p>
+        </header>
+      </section>
+
+      <section class="slide dark game" id="game" aria-labelledby="game-title" hidden>
+        <div class="game-lab">
+          <img src="assets/lab.webp" alt="Current first-person view of the school laboratory">
+        </div>
+        <header class="game-copy">
+          <h1 id="game-title">Find <span>Azazel</span></h1>
+          <p class="game-genre">A first-person horror<br>puzzle game</p>
+          <p class="game-premise">Job searches for his missing friend in an abandoned Hong Kong school wing.</p>
+        </header>
+        <figure class="game-still game-gate">
+          <img src="assets/prologue.webp" alt="Job and Azazel at the entrance to the abandoned school wing">
+        </figure>
+        <figure class="game-still game-job">
+          <img src="assets/cover.webp" alt="Job, the player character">
+          <figcaption>Job</figcaption>
+        </figure>
+        <section class="game-loop" aria-labelledby="player-loop-title">
+          <h2 id="player-loop-title">Player<br>loop</h2>
+          <div class="game-cycle">
+            <ol aria-label="Explore, collect clues, use objects, solve puzzles, then explore again">
+              <li>Explore</li><li>Collect<br>clues</li><li>Use<br>objects</li><li>Solve<br>puzzles</li>
+            </ol>
+            <span class="game-cycle-return" aria-hidden="true"></span>
+          </div>
+        </section>
+      </section>
+
+      <section class="slide dark part-slide part-prototypes" id="part-prototypes" aria-labelledby="part-prototypes-title" hidden>
+        <img class="bleed part-photo" src="assets/early-2d.webp" alt="">
+        <div class="part-shade"></div>
+        <header class="part-intro">
+          <p class="eyebrow">Part 02</p>
+          <h1 id="part-prototypes-title"><span>References &amp; prototypes</span></h1>
+          <p>Early art direction and a new viewpoint</p>
+        </header>
+      </section>
+
+      <section class="slide dark references" id="references" aria-labelledby="references-title" hidden>
+        <header class="ref-head">
+          <p class="eyebrow">Research and early development</p>
+          <h1 id="references-title">Design <span>references</span></h1>
+        </header>
+        <div class="reference-grid">
+          <section aria-labelledby="reference-art">
+            <h2 id="reference-art">Art direction</h2>
+            <figure>
+              <img src="assets/ref-octopath.webp" alt="Official Octopath Traveler screenshot of pixel characters in a three-dimensional town" data-zoom>
+              <figcaption><strong>Octopath Traveler</strong><span>HD-2D environments</span><a href="https://www.nintendo.com/au/games/nintendo-switch/octopath-traveler/" target="_blank" rel="noopener">Nintendo eShop ↗</a></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/ref-cult-lamb.webp" alt="Official Cult of the Lamb screenshot of a stylized settlement" data-zoom>
+              <figcaption><strong>Cult of the Lamb</strong><span>Stylized 2.5D</span><a href="https://store.steampowered.com/app/1313140/Cult_of_the_Lamb/" target="_blank" rel="noopener">Devolver Digital · Steam ↗</a></figcaption>
+            </figure>
+          </section>
+          <section aria-labelledby="reference-horror">
+            <h2 id="reference-horror">Horror and investigation</h2>
+            <figure>
+              <img src="assets/ref-silent-hill.webp" alt="Official Silent Hill 2 screenshot of a street obscured by fog" data-zoom>
+              <figcaption><strong>Silent Hill 2</strong><span>Fog and limited visibility</span><a href="https://store.steampowered.com/app/2124490/SILENT_HILL_2/" target="_blank" rel="noopener">Konami · Steam ↗</a></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/ref-phasmophobia.webp" alt="Official Phasmophobia screenshot with a camera used while investigating a room" data-zoom>
+              <figcaption><strong>Phasmophobia</strong><span>Equipment-based evidence</span><a href="https://www.kineticgames.co.uk/phasmophobia" target="_blank" rel="noopener">Kinetic Games ↗</a></figcaption>
+            </figure>
+          </section>
+        </div>
+        <p class="other-refs">Also discussed · <i>Don’t Starve</i> and <i>Rusty Lake</i> <a href="https://ocnzky6cxbj5.feishu.cn/wiki/IfkBwhtM6iEgLhkIOWMcpigPnsg" target="_blank" rel="noopener">Our scene research ↗</a></p>
+      </section>
+
+      <section class="slide paper prototype" id="prototype" aria-labelledby="prototype-title" hidden>
+        <header>
+          <p class="eyebrow">Prototyping</p>
+          <h1 id="prototype-title">From paper to <span>prototype</span></h1>
+        </header>
+        <div class="prototype-archive">
+          <div class="prototype-stack">
+            <div class="prototype-sheet prototype-chapel" aria-hidden="true"><img src="assets/storyboard.webp" alt=""></div>
+            <div class="prototype-sheet prototype-chamber" aria-hidden="true"><div><img src="assets/chapter-two-plan.png" alt=""></div></div>
+            <button class="prototype-sheet prototype-laboratory" type="button" data-image="assets/chapter-one-plan.png" data-caption="Laboratory plan · original sketch" aria-label="Enlarge the original laboratory plan">
+              <img src="assets/chapter-one-plan.png" alt="Hand-drawn laboratory plan with clue and offering locations">
+            </button>
+          </div>
+          <div class="prototype-plan-links" role="group" aria-label="Enlarge original level sketches">
+            <button type="button" data-image="assets/chapter-one-plan.png" data-caption="Laboratory plan · original sketch">Laboratory plan</button>
+            <button type="button" data-image="assets/chapter-two-plan.png" data-caption="Underground chamber plan · original sketch">Underground chamber</button>
+            <button type="button" data-image="assets/storyboard.webp" data-caption="Chapel approach sketch · after the ladder">Chapel approach</button>
+          </div>
+        </div>
+        <aside class="prototype-aside">
+          <figure><img src="assets/early-2d.webp" alt="Early 2.5D chapel test" data-zoom><figcaption>Early 2.5D chapel experiment</figcaption></figure>
+          <figure><img src="assets/whitebox.webp" alt="Early whitebox in plain grey geometry" data-zoom><figcaption>Early level whitebox</figcaption></figure>
+        </aside>
+      </section>
+
+      <section class="slide dark perspective" id="perspective" aria-labelledby="perspective-title" hidden>
+        <header class="perspective-head">
+          <img src="assets/wordmark.webp" alt="The Last Lamb">
+          <h1 id="perspective-title">Why first <span>person?</span></h1>
+        </header>
+        <div class="perspective-comparison">
+          <figure>
+            <img src="assets/early-2d.webp" alt="Early 2.5D chapel prototype, with the room visible from above" data-zoom>
+            <figcaption>Early 2.5D</figcaption>
+          </figure>
+          <div class="perspective-arrow" aria-hidden="true"><span>→</span></div>
+          <figure>
+            <img src="assets/first-person-held-slide.png" alt="Current first-person gameplay. Job holds a microscope glass slide against the phone camera at the symbol wall." data-zoom>
+            <figcaption>Current first person</figcaption>
+          </figure>
+        </div>
+        <div class="perspective-takeaway">
+          <p>Layout at a glance</p>
+          <ol class="flow" aria-label="What first person adds">
+            <li>Limited view</li><li>Close examination</li><li>Light &amp; sound cues</li>
+          </ol>
+        </div>
+        <p class="perspective-conclusion">The distant view weakened the horror.</p>
+      </section>
+
+      <section class="slide dark part-slide part-levels" id="part-levels" aria-labelledby="part-levels-title" hidden>
+        <img class="bleed part-photo" src="assets/climb-qe.webp" alt="">
+        <div class="part-shade"></div>
+        <header class="part-intro">
+          <p class="eyebrow">Part 03</p>
+          <h1 id="part-levels-title"><span>Level design</span></h1>
+        <p>Three chapters and how the tension changes</p>
+        </header>
+      </section>
+
+      <section class="slide dark chapters" id="chapters" aria-labelledby="chapters-title" hidden>
+        <header class="chapter-top">
+          <p class="eyebrow">Level design</p>
+          <h1 id="chapters-title">Three <span>chapters</span></h1>
+        </header>
+        <ol class="chapter-strip" aria-label="The player’s route through the game">
+          <li class="chapter-lab">
+            <img src="assets/lab.webp" alt="Current laboratory gameplay">
+            <figure class="chapter-sketch"><img src="assets/chapter-one-plan.png" alt="Original Chapter I laboratory plan" data-zoom><figcaption>Laboratory plan · original sketch</figcaption></figure>
+            <div><span>Chapter I</span><h2>Laboratory</h2><p>Read fragments and assemble the ritual.</p></div>
+          </li>
+          <li class="chapter-basement">
+            <img src="assets/switch-on.webp" alt="Current basement gameplay after turning on the light, with the table and candles visible">
+            <figure class="chapter-sketch">
+              <button class="zoom chapter-plan-crop" type="button" data-image="assets/chapter-two-plan.png" data-caption="Underground chamber plan · original sketch" aria-label="Enlarge the original Chapter II underground chamber plan">
+                <img src="assets/chapter-two-plan.png" alt="Original Chapter II underground chamber floor plan with handwritten notes">
+              </button>
+              <figcaption>Underground chamber plan · original sketch</figcaption>
+            </figure>
+            <div><span>Chapter II</span><h2>Basement</h2><p>Find a way through the basement and unlock the ladder.</p></div>
+          </li>
+          <li class="chapter-chapel">
+            <img src="assets/chapter-three-stairs.png" alt="Current Chapter III gameplay with skulls lining red-lit stairs toward a red doorway">
+            <figure class="chapter-sketch chapel-approach"><img src="assets/storyboard.webp" alt="Original map sketch of the chapel approach after climbing out of the ladder" data-zoom><figcaption>Chapel approach sketch · after the ladder</figcaption></figure>
+            <div><span>Chapter III</span><h2>Chapel</h2><p>Follow the corridor to the cage.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="slide dark pacing" id="pacing" aria-labelledby="pacing-title" hidden>
+        <header class="pacing-head">
+          <p class="eyebrow">Level design</p>
+          <h1 id="pacing-title">How tension <span>builds</span></h1>
+        </header>
+        <p class="pacing-axis">Intended player tension <span>↑</span></p>
+        <svg class="pacing-chart" viewBox="0 0 1432 301" role="img" aria-labelledby="pacing-chart-title pacing-chart-desc">
+          <title id="pacing-chart-title">Designed tension across the three chapters</title>
+          <desc id="pacing-chart-desc">Tension builds in the laboratory, spikes during the basement entry scare, eases during the room puzzles, and reaches its highest point during the ladder QTE. Players get a brief release as they reach the chapel, then the approach to Azazel’s cage builds dread again.</desc>
+          <defs>
+            <linearGradient id="pacing-fill" x2="0" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#c53746" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#c53746" stop-opacity=".04"/>
+            </linearGradient>
+          </defs>
+          <rect x="366" width="646" height="301" fill="#4d242c" opacity=".26"/>
+          <path class="pacing-grid" d="M0 0H1432 M0 100H1432 M0 200H1432 M0 300H1432 M366 0V301 M1012 0V301"/>
+          <path fill="url(#pacing-fill)" d="M34 249 C120 247 230 204 318 165 C383 136 417 71 455 71 C499 71 497 219 599 219 C714 219 817 47 886 47 C945 47 941 228 1012 228 C1091 228 1114 190 1170 166 S1323 140 1388 110 V300 H34 Z"/>
+          <path class="pacing-curve" d="M34 249 C120 247 230 204 318 165 C383 136 417 71 455 71 C499 71 497 219 599 219 C714 219 817 47 886 47 C945 47 941 228 1012 228 C1091 228 1114 190 1170 166 S1323 140 1388 110"/>
+          <g class="pacing-points">
+            <circle cx="318" cy="165" r="7"/><text x="305" y="143" text-anchor="end">Ritual</text>
+            <circle cx="455" cy="71" r="7"/><text x="455" y="48" text-anchor="middle">Entry scare</text>
+            <circle cx="599" cy="219" r="7"/><text x="599" y="258" text-anchor="middle">Room puzzles</text>
+            <circle cx="886" cy="47" r="8"/><text x="868" y="27" text-anchor="end">Ladder QTE</text>
+            <circle cx="1012" cy="228" r="7"/><text x="1029" y="267">Brief release</text>
+            <circle cx="1388" cy="110" r="7"/><text x="1388" y="84" text-anchor="end">Azazel’s cage</text>
+          </g>
+        </svg>
+        <p class="pacing-route-label">Player progression <span>→</span></p>
+        <ol class="pacing-route" aria-label="Player route by chapter">
+          <li><h2>I · Laboratory</h2><p>Read fragments → align the slide → complete the ritual</p></li>
+          <li><h2>II · Basement</h2><p>Fall and face the shadow → solve room puzzles → climb the ladder</p></li>
+          <li><h2>III · Chapel</h2><p>Catch your breath → follow the red-lit stairs → reach Azazel</p></li>
+        </ol>
+      </section>
+
+      <section class="slide dark ladder" id="ladder" aria-labelledby="ladder-title" hidden>
+        <header class="ladder-copy">
+          <p class="eyebrow">Level design · Chapter II</p>
+          <h1 id="ladder-title">Basement <span>route</span></h1>
+          <p>Early plan · Explore and solve puzzles. We added short bursts of pressure during production.</p>
+        </header>
+        <div class="ladder-evidence">
+          <figure><img src="assets/basement-scare.webp" alt="Current basement entry scare and E prompt" data-zoom><figcaption>Entry scare · current build</figcaption></figure>
+          <figure>
+            <div class="climb-design-views">
+              <button class="zoom board-mockup" type="button" data-image="assets/climbing-design-board.png" data-caption="Team’s original climbing design board" aria-label="Enlarge the climbing design board">
+                <span><img src="assets/climbing-design-board.png" alt="Original first-person ladder mockup with hands and timing bar"></span>
+              </button>
+              <img src="assets/qte-sketch.webp" alt="Original line drawing of the ladder inputs and timing gauge" data-zoom>
+            </div>
+            <figcaption>Original climbing design sketches</figcaption>
+          </figure>
+          <figure><img src="assets/climb-space.webp" alt="Current ladder sequence showing the Space timing indicator" data-zoom><figcaption>Ladder timing · current build</figcaption></figure>
+        </div>
+        <div class="route-leader entry-leader" aria-hidden="true"></div>
+        <div class="route-leader input-leader" aria-hidden="true"></div>
+        <div class="route-leader timing-leader" aria-hidden="true"></div>
+        <p class="route-key">Added during production</p>
+        <ol class="ladder-flow route-map" aria-label="Basement sequence">
+          <li class="added">Entry scare</li><li>Explore &amp; solve</li><li class="added">Q / E climb</li><li class="added">Timed Space</li><li>Exit</li>
+        </ol>
+        <p class="ladder-feedback">A friend who playtested the build liked both the QTE and the short scares.</p>
+      </section>
+
+      <section class="slide dark part-slide part-systems" id="part-systems" aria-labelledby="part-systems-title" hidden>
+        <img class="bleed part-photo" src="assets/symbol-wall.webp" alt="">
+        <div class="part-shade"></div>
+        <header class="part-intro">
+          <p class="eyebrow">Part 04</p>
+          <h1 id="part-systems-title"><span>Player systems</span></h1>
+          <p>Job’s guidance and the clue reader</p>
+        </header>
+      </section>
+
+      <section class="slide paper guidance" id="guidance" aria-labelledby="guidance-title" hidden>
+        <header class="guidance-head">
+          <p class="eyebrow">Systems · Guidance</p>
+          <h1 id="guidance-title">From floating text <span>to Job’s reactions</span></h1>
+          <p>Job can give more hints as players explore, without breaking the mood.</p>
+        </header>
+        <div class="guidance-comparison">
+          <section aria-labelledby="floating-text-title">
+            <p class="guidance-label">Early build</p>
+            <h2 id="floating-text-title">Floating reminders</h2>
+            <figure class="floating-example">
+              <img src="assets/early-floating-hint.png" alt="Early corridor gameplay with a floating reminder about footsteps at the top of the screen" data-zoom>
+              <figcaption>“Hurried footsteps echo from the end of the corridor.”</figcaption>
+            </figure>
+          </section>
+          <div class="guidance-arrow" aria-hidden="true">→</div>
+          <section aria-labelledby="job-reactions-title">
+            <p class="guidance-label">Dialogue redesign</p>
+            <h2 id="job-reactions-title">Self-talk and expressive portraits</h2>
+            <button class="zoom guidance-expressions" type="button" data-image="assets/job-dialogue-board.png" data-caption="Original Job dialogue and expression board" aria-label="Enlarge the original Job dialogue and expression board">
+              <img src="assets/job-dialogue-board.png" alt="Team design board with calm, afraid, puzzled and angry expressions for Job">
+            </button>
+            <ul class="guidance-emotions" aria-label="Job’s portrait expressions">
+              <li>Calm</li><li>Afraid</li><li>Puzzled</li><li>Angry</li>
+            </ul>
+            <figure class="guidance-dialogue-sample">
+              <div><img src="assets/job-dialogue-board.png" alt="Puzzled Job in the dialogue design: Wait—was that you? …Where did you go?"></div>
+              <figcaption>Job’s expression gives the line an emotional tone.</figcaption>
+            </figure>
+          </section>
+        </div>
+        <div class="guidance-footer">
+          <section class="guidance-phones" aria-labelledby="guidance-phone-title">
+            <h2 id="guidance-phone-title">Phone UI</h2>
+            <figure>
+              <img src="assets/early-phone.webp" alt="Early phone message screen concepts" data-zoom>
+              <figcaption>Early concept</figcaption>
+            </figure>
+            <span class="phone-arrow" aria-hidden="true">→</span>
+            <figure>
+              <button class="zoom guidance-phone-current" type="button" data-image="assets/current-phone-messages.png" data-caption="Phone message list · current build" aria-label="Enlarge the current in-game phone message list">
+                <img src="assets/current-phone-messages.png" alt="Phone message list in the current build, showing two unread messages from Azazel">
+              </button>
+              <figcaption>Current build</figcaption>
+            </figure>
+          </section>
+          <figure class="guidance-live">
+            <img src="assets/job-hint.webp" alt="Current basement gameplay showing Job’s self-talk when picking up the empty kettle" data-zoom>
+            <figcaption>
+              <p class="guidance-label">Current build · kettle pickup</p>
+              <blockquote>“It’s empty. I could catch some of that water.”</blockquote>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide dark clues" id="clues" aria-labelledby="clues-title" hidden>
+        <header>
+          <p class="eyebrow">Systems · Clue collection</p>
+          <h1 id="clues-title">Where clues <span>go</span></h1>
+        </header>
+        <section class="clue-playtest" aria-labelledby="clue-playtest-title">
+          <div>
+            <h2 id="clue-playtest-title">After playtesting</h2>
+            <p>Reading materials moved from Bag to <strong>Clues</strong>.</p>
+          </div>
+          <div class="clue-hud" aria-label="HUD before and after the change">
+            <figure><img src="assets/hud-before-clues.png" alt="Early HUD with Phone and Bag only" data-zoom><figcaption>Early HUD</figcaption></figure>
+            <span aria-hidden="true">→</span>
+            <figure><img src="assets/hud-after-clues.png" alt="Updated HUD with Phone, Clues and Bag as separate tools" data-zoom><figcaption>Clues gets its own slot</figcaption></figure>
+          </div>
+        </section>
+        <div class="tool-tree">
+          <p class="tree-root">Player tools</p>
+          <dl class="system-map" aria-label="Three tools for exploration">
+            <div class="phone-node"><dt><button type="button" data-image="assets/phone.webp" data-caption="Phone home screen · current build">Phone<span class="tool-preview" aria-hidden="true"><img src="assets/phone.webp" alt=""></span></button></dt><dd>Messages and camera</dd></div>
+            <div class="clue-node"><dt><button type="button" data-image="assets/fragment.webp" data-caption="Fragment I reader · current build">Clues</button></dt><dd>Revisit story fragments</dd></div>
+            <div class="bag-node"><dt><button type="button" data-image="assets/bag.webp" data-caption="Inventory with the glass slide, chalk and offerings · current build">Bag<span class="tool-preview" aria-hidden="true"><img src="assets/bag.webp" alt=""></span></button></dt><dd>Glass slide, chalk and offerings</dd></div>
+          </dl>
+        </div>
+        <section class="clue-reader" aria-labelledby="clue-reader-title">
+          <div>
+            <h2 id="clue-reader-title">Inside the Clues reader</h2>
+            <p>The original fragment and its readable text stay side by side.</p>
+          </div>
+          <figure><img src="assets/ui-wireframe.webp" alt="Early reading wireframe with the clue on the left and placeholder text on the right" data-zoom><figcaption>Reading UI wireframe</figcaption></figure>
+          <span aria-hidden="true">→</span>
+          <figure><img src="assets/fragment.webp" alt="Current Fragment I reader with the image and transcription side by side" data-zoom><figcaption>Fragment I · in game</figcaption></figure>
+        </section>
+      </section>
+
+      <section class="slide dark part-slide part-lighting" id="part-lighting" aria-labelledby="part-lighting-title" hidden>
+        <img class="bleed part-photo" src="assets/ritual.webp" alt="">
+        <div class="part-shade"></div>
+        <header class="part-intro">
+          <p class="eyebrow">Part 05</p>
+          <h1 id="part-lighting-title"><span>Lighting &amp; reflection</span></h1>
+          <p>Visibility, sound and lessons learned</p>
+        </header>
+      </section>
+
+      <section class="slide dark lighting" id="lighting" aria-labelledby="lighting-title" hidden>
+        <header class="lighting-head">
+          <img src="assets/wordmark.webp" alt="The Last Lamb">
+          <h1 id="lighting-title">Lighting <span>iteration</span></h1>
+        </header>
+        <div class="light-stages">
+          <figure class="light-whitebox"><img src="assets/whitebox.webp" alt="Early bright whitebox of the laboratory" data-zoom><figcaption>Laboratory whitebox</figcaption></figure>
+          <figure class="light-finding">
+            <img src="assets/early-red-lab.png" alt="Early red lighting pass in the laboratory" data-zoom>
+            <figcaption><strong>Finding</strong>Pickups became hard to see.</figcaption>
+          </figure>
+          <figure class="light-lab"><img src="assets/lab.webp" alt="Wide view of the laboratory in the current build" data-zoom><figcaption>Current laboratory</figcaption></figure>
+        </div>
+        <figure class="light-ritual-detail"><img src="assets/ritual.webp" alt="Current close-up of the ritual circle showing all five marked offering slots" data-zoom><figcaption>Five marked offering slots</figcaption></figure>
+        <ol class="light-timeline" aria-label="Lighting development sequence">
+          <li><strong>Whitebox</strong><span>Check the route and layout</span></li>
+          <li><strong>Early red pass</strong><span>Pickups lost in shadow</span></li>
+          <li><strong>Local lighting</strong><span>Light each collectible</span></li>
+        </ol>
+        <div class="light-result">
+          <h2><span>Red light</span> defines the ritual space.</h2>
+          <div class="light-ritual-pair" aria-label="Ritual lighting across builds">
+            <figure><img src="assets/early-ritual.png" alt="Archive screenshot of the ritual in an early build" data-zoom><figcaption>Early ritual build</figcaption></figure>
+            <span aria-hidden="true">→</span>
+            <figure><img src="assets/ritual.webp" alt="Current ritual with brightly marked offering positions" data-zoom><figcaption>Current ritual build</figcaption></figure>
+          </div>
+          <div><h3>Visibility</h3><p>All five offering slots are clearly marked.</p></div>
+        </div>
+      </section>
+
+      <section class="slide dark atmosphere" id="atmosphere" aria-labelledby="atmosphere-title" hidden>
+        <header class="sound-head">
+          <p class="eyebrow">Sound design</p>
+          <h1 id="atmosphere-title">Sound builds <span>tension</span></h1>
+        </header>
+        <div class="sound-stage">
+          <div class="sound-foundation">
+            <section aria-labelledby="ambience-title">
+              <h2 id="ambience-title">Environmental ambience</h2>
+              <p>A low room tone continues between interactions in the basement.</p>
+            </section>
+            <section aria-labelledby="voice-title">
+              <h2 id="voice-title">Job’s voice-over</h2>
+              <p>Voiced lines in the prologue let us hear Job’s side of the story.</p>
+            </section>
+          </div>
+          <figure class="sound-chase-still">
+            <img src="assets/sound-ladder-chase.png" alt="Current first-person gameplay with the shadow reaching toward Job in the basement ladder shaft" data-zoom>
+            <figcaption>Basement ladder chase · current build</figcaption>
+          </figure>
+        </div>
+        <section class="chase-mix" aria-labelledby="chase-mix-title">
+          <h2 id="chase-mix-title">During the chase</h2>
+          <p class="chase-layers">Breathing <span>+</span> heartbeat</p>
+          <p>As the shadow closes in, Job breathes harder and his heartbeat gets faster and louder.</p>
+        </section>
+      </section>
+
+      <section class="slide dark reflection" id="reflection" aria-labelledby="reflection-title" hidden>
+        <header class="reflection-head">
+          <p class="eyebrow">Design reflection</p>
+          <h1 id="reflection-title">What we learned <span>&amp; what’s next</span></h1>
+        </header>
+        <div class="reflection-main">
+          <section class="reflection-takeaways" aria-labelledby="reflection-takeaways-title">
+            <h2 id="reflection-takeaways-title">Design takeaways</h2>
+            <dl>
+              <div><dt>Pacing</dt><dd>Break up stretches of puzzle solving with short chase and QTE sequences.</dd></div>
+              <div><dt>Guidance</dt><dd>Give hints through Job and keep readable clues easy to revisit.</dd></div>
+              <div><dt>Atmosphere</dt><dd>Light key objects so players can act, and use sound to build tension.</dd></div>
+            </dl>
+          </section>
+          <section class="reflection-next" aria-labelledby="reflection-next-title">
+            <h2 id="reflection-next-title">Next build</h2>
+            <p>Polish player interactions</p>
+            <ul>
+              <li>Make picking up and using items easier to understand.</li>
+              <li>Make it clear when an action succeeds or needs another try.</li>
+            </ul>
+          </section>
+        </div>
+        <section class="reflection-release" aria-labelledby="reflection-release-title">
+          <h2 id="reflection-release-title">Planned public release</h2>
+          <strong>itch.io</strong>
+          <p>Share the game with more players and learn from their feedback.</p>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <nav class="toolbar" aria-label="Presentation controls">
+    <div class="toolbar-left">
+      <button type="button" id="show-index" aria-label="Slide index" title="Slide index (I)">Slides</button>
+      <button type="button" id="show-notes" title="Speaker notes (N)">Notes</button>
+    </div>
+    <div class="toolbar-middle">
+      <button type="button" id="previous" aria-label="Previous slide" title="Previous slide (←)">←</button>
+      <span id="counter" aria-live="polite">Trailer</span>
+      <button type="button" id="next" aria-label="Next slide" title="Next slide (→)">→</button>
+    </div>
+    <div class="toolbar-right">
+      <button type="button" id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+  </nav>
+
+  <dialog class="panel" id="index-panel" aria-labelledby="index-heading">
+    <div class="panel-head"><h2 id="index-heading">Slides</h2><form method="dialog"><button type="submit" aria-label="Close slide index">×</button></form></div>
+    <ol id="slide-index"></ol>
+  </dialog>
+
+  <dialog class="panel note-panel" id="notes-panel" aria-labelledby="note-heading">
+    <div class="panel-head"><h2 id="note-heading">Speaker notes</h2><form method="dialog"><button type="submit" aria-label="Close speaker notes">×</button></form></div>
+    <div class="note-menu"><span id="note-meta"></span><div class="language"><button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="zh" aria-pressed="false">中文</button></div></div>
+    <div id="note-body"></div>
+    <div class="note-travel"><button type="button" id="note-previous">← Previous</button><a href="speaker-script.html" target="_blank" rel="noopener">Bilingual script ↗</a><button type="button" id="note-next">Next →</button></div>
+  </dialog>
+
+  <dialog class="panel lightbox" id="image-panel" aria-label="Original image">
+    <form method="dialog"><button type="submit" aria-label="Close image">×</button></form>
+    <img id="detail-img" alt="">
+    <p id="detail-caption"></p>
+  </dialog>
+
+  <dialog class="panel video-panel" id="trailer-panel" aria-labelledby="video-heading">
+    <div class="panel-head"><h2 id="video-heading">The Last Lamb · Official trailer</h2><form method="dialog"><button type="submit" aria-label="Close trailer">×</button></form></div>
+    <div id="video-slot"></div>
+    <div class="video-links">
+      <a href="https://youtu.be/luW2OUjuAtM?si=jRNKafTNJ0MyfFBA" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      <button type="button" id="finish-trailer">Next slide →</button>
+    </div>
+  </dialog>
+</body>
+</html>
