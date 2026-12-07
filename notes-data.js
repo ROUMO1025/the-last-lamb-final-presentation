@@ -156,7 +156,7 @@ window.LAMB_NOTES = [
     "title": "What We Learned & What’s Next",
     "speaker": "E",
     "seconds": 20,
-    "en": "We learned how to keep puzzles clear and still build fear. Next, we’ll improve the way players pick up and use items, and make their actions easier to read. Then we plan to share the game on itch.io so more people can play and give us feedback. Thank you.",
-    "zh": "我们学会了怎么在营造恐怖感的同时，也让玩家看得懂谜题和提示。下一步会打磨拾取和使用物品时的提示与操作反馈。之后计划把游戏放到 itch.io，让更多人玩到，也听听他们的意见。谢谢大家。"
+    "en": "We learned how to keep puzzles clear and still build fear. Next, we’ll improve the way players pick up and use items, and make their actions easier to read. You can now play The Last Lamb on itch.io. We’d love to hear what you think. Thank you.",
+    "zh": "我们学会了怎么在营造恐怖感的同时，也让玩家看得懂谜题和提示。下一步会打磨拾取和使用物品时的提示与操作反馈。现在大家可以在 itch.io 玩到《The Last Lamb》，也欢迎告诉我们你们的体验。谢谢大家。"
   }
 ];
